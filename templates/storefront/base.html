@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Fieldnote — Considered goods{% endblock %}</title>
+  <meta name="description" content="Fieldnote is a small catalog of well-made goods — ceramics, tools, and objects worth keeping.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/storefront.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a href="{% url 'storefront:home' %}" class="brand">Field<span>note</span></a>
+      <nav class="main-nav">
+        <a href="{% url 'storefront:home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a>
+        <a href="{% url 'storefront:product_list' %}" class="{% if request.resolver_match.url_name == 'product_list' %}active{% endif %}">All goods</a>
+        {% for cat in nav_categories %}
+          <a href="{% url 'storefront:category_detail' cat.slug %}">{{ cat.name }}</a>
+        {% endfor %}
+      </nav>
+      <form class="search-form" action="{% url 'storefront:product_list' %}" method="get">
+        <input type="text" name="q" placeholder="Search the catalog" value="{{ query|default:'' }}" aria-label="Search products">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap" style="display:flex; justify-content:space-between; width:100%;">
+      <span>&copy; {% now "Y" %} Fieldnote. A small catalog of considered goods.</span>
+      <span><a href="{% url 'storefront:product_list' %}">Browse the full catalog →</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>

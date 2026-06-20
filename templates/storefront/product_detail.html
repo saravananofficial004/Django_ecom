@@ -1,0 +1,54 @@
+{% extends "storefront/base.html" %}
+
+{% block title %}{{ product.name }} — Fieldnote{% endblock %}
+
+{% block content %}
+
+<div class="wrap">
+  <div class="product-detail">
+    <div class="product-detail__media">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+      {% else %}
+        <span class="placeholder">{{ product.name|slice:":1" }}</span>
+      {% endif %}
+    </div>
+    <div>
+      <span class="eyebrow">
+        <a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a>
+      </span>
+      <h1 style="margin-top: 0.5rem;">{{ product.name }}</h1>
+      <div class="product-detail__price">${{ product.price }}</div>
+
+      {% if product.in_stock %}
+        <span class="stock-badge">In stock and ready to ship</span>
+      {% else %}
+        <span class="stock-badge stock-badge--out">Currently out of stock</span>
+      {% endif %}
+
+      <p class="product-detail__desc" style="margin-top: 1.5rem;">
+        {{ product.description|default:"No description yet for this item." }}
+      </p>
+
+      <div class="sku-line">SKU {{ product.sku }}</div>
+    </div>
+  </div>
+</div>
+
+{% if related %}
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>More from {{ product.category.name }}</h2>
+      <a href="{{ product.category.get_absolute_url }}">View category</a>
+    </div>
+    <div class="product-grid">
+      {% for item in related %}
+        {% include "storefront/_product_card.html" with product=item %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

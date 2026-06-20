@@ -1,0 +1,83 @@
+{% extends "storefront/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="wrap hero__inner">
+    <div>
+      <span class="eyebrow">A small catalog, carefully kept</span>
+      <h1>Goods worth<br>using daily.</h1>
+      <p class="lede" style="margin-top: 1rem;">
+        Fieldnote collects well-made objects from independent makers —
+        ceramics, tools, paper, and things for the table. No seasons,
+        no sales. Just things that hold up.
+      </p>
+      <div style="margin-top: 2rem;">
+        <a href="{% url 'storefront:product_list' %}" class="btn">Browse the catalog</a>
+      </div>
+    </div>
+    <div class="hero__meta">
+      <div class="hero__meta-item">
+        <span class="num">{{ categories|length }}</span>
+        <span class="label">Categories</span>
+      </div>
+      <div class="hero__meta-item">
+        <span class="num">{{ latest|length }}+</span>
+        <span class="label">Items in stock</span>
+      </div>
+      <div class="hero__meta-item">
+        <span class="num">01</span>
+        <span class="label">Standard of quality</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if categories %}
+<nav class="category-strip" aria-label="Shop by category">
+  {% for cat in categories %}
+    <a href="{% url 'storefront:category_detail' cat.slug %}">{{ cat.name }}</a>
+  {% endfor %}
+</nav>
+{% endif %}
+
+{% if featured %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Featured this week</h2>
+      <a href="{% url 'storefront:product_list' %}">View all goods</a>
+    </div>
+    <div class="product-grid product-grid--featured">
+      {% for product in featured %}
+        {% include "storefront/_product_card.html" with product=product %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Newly added</h2>
+      <a href="{% url 'storefront:product_list' %}">View all goods</a>
+    </div>
+
+    {% if latest %}
+      <div class="product-grid">
+        {% for product in latest %}
+          {% include "storefront/_product_card.html" with product=product %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p class="display">Nothing in the catalog yet.</p>
+        <p>Add products from the <a href="/admin/" style="text-decoration:underline;">admin panel</a> to populate the storefront.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}
